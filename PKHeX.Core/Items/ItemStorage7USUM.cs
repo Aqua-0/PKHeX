@@ -22,7 +22,7 @@ public sealed class ItemStorage7USUM : IItemStorage
         841, 842, 843, 845, 847, 850, 857, 858, 860,
         // US/UM
         933, 934, 935, 936, 937, 938, 939, 940, 941, 942, 943, 944, 945, 946, 947, 948,
-        Gen7Expansion.ReinsOfUnity,
+        Gen7Expansion.NatureMint, Gen7Expansion.ReinsOfUnity,
     ];
 
     public static ReadOnlySpan<ushort> Roto =>

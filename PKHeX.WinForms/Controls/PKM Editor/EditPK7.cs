@@ -15,6 +15,7 @@ public partial class PKMEditor
         LoadMisc3(pk7);
         LoadMisc4(pk7);
         LoadMisc6(pk7);
+        CB_StatAlignment.SelectedValue = (int)pk7.StatAlignment;
 
         LoadPartyStats(pk7);
         UpdateStats();
@@ -30,6 +31,7 @@ public partial class PKMEditor
         SaveMisc3(pk7);
         SaveMisc4(pk7);
         SaveMisc6(pk7);
+        pk7.StatAlignment = (Nature)WinFormsUtil.GetIndex(CB_StatAlignment);
 
         // Toss in Party Stats
         SavePartyStats(pk7);

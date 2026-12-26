@@ -181,6 +181,7 @@ public static class FormArgumentUtil
     /// <param name="context">Context to check with.</param>
     public static uint GetFormArgumentMax(ushort species, byte form, EntityContext context) => species switch
     {
+        _ when context == EntityContext.Gen7 && Gen7Expansion.GetEvolutionProgress(species, form) != null => ushort.MaxValue,
         (int)Furfrou when form != 0 => 5,
         (int)Hoopa when form == 1 => 3,
         (int)Yamask when form == 1 => 9999,

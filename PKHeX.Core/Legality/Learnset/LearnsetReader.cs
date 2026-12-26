@@ -24,6 +24,15 @@ public static class LearnsetReader
         return result;
     }
 
+    public static Learnset[] GetArray(BinLinkerAccessor entries)
+    {
+        var result = new Learnset[entries.Length];
+        result[0] = EMPTY; // empty entry
+        for (int i = 1; i < result.Length; i++)
+            result[i] = ReadLearnset16(entries[i]);
+        return result;
+    }
+
     /// <summary>
     /// Reads a Level up move pool definition from a single move pool definition.
     /// </summary>

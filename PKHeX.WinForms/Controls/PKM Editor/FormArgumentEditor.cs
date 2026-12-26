@@ -13,6 +13,8 @@ public partial class FormArgumentEditor : UserControl
     public bool IsControlVisible { get; private set; }
 
     private bool FieldsLoaded;
+    private bool IsProgress => Context == EntityContext.Gen7 && Gen7Expansion.GetEvolutionProgress(Species, Form) != null;
+    private bool IsCriticalHitFlag => IsProgress && Species == (ushort)Core.Species.Farfetchd;
     public FormArgumentEditor()
     {
         InitializeComponent();
@@ -32,6 +34,11 @@ public partial class FormArgumentEditor : UserControl
     private void Initialize(IFormArgument f, ushort species, byte form, EntityContext context)
     {
         var mode = FormArgumentUtil.GetType(species, form, context);
+        var progress = context == EntityContext.Gen7 ? Gen7Expansion.GetEvolutionProgress(species, form) : null;
+        toolTip1.SetToolTip(NUD_FormArg, progress);
+        toolTip1.SetToolTip(CB_FormArg, progress);
+        if (progress != null && species == (ushort)Core.Species.Farfetchd)
+            mode = FormArgumentType.Named;
         var same = Mode == mode && Species == species && Form == form && Context == context;
         Context = context;
         Species = species;
@@ -51,6 +58,13 @@ public partial class FormArgumentEditor : UserControl
     {
         if (mode == FormArgumentType.Named)
         {
+            if (IsCriticalHitFlag)
+            {
+                CB_FormArg.Items.Clear();
+                CB_FormArg.Items.AddRange(["Not eligible", "Eligible"]);
+                CB_FormArg.SelectedIndex = (ushort)f.FormArgument switch { 0 => 0, 3 => 1, _ => -1 };
+                return;
+            }
             if (!isSame) // Already initialized.
             {
                 var args = FormConverter.GetFormArgumentStrings(species);
@@ -66,7 +80,7 @@ public partial class FormArgumentEditor : UserControl
         if (mode == FormArgumentType.Raw)
         {
             NUD_FormArg.Maximum = max;
-            NUD_FormArg.Value = Math.Clamp(f.FormArgument, 0, max);
+            NUD_FormArg.Value = Math.Clamp(IsProgress ? (ushort)f.FormArgument : f.FormArgument, 0, max);
         }
         else if (mode == FormArgumentType.Triple)
         {
@@ -85,6 +99,14 @@ public partial class FormArgumentEditor : UserControl
 
     public void SaveArgument(IFormArgument f)
     {
+        if (IsProgress)
+        {
+            if (IsCriticalHitFlag && CB_FormArg.SelectedIndex < 0)
+                return;
+            uint count = IsCriticalHitFlag ? (uint)CB_FormArg.SelectedIndex * 3 : (uint)NUD_FormArg.Value;
+            f.FormArgument = (f.FormArgument & 0xFFFF0000) | count;
+            return;
+        }
         if (Mode == FormArgumentType.TripleParty)
         {
             var streak = Species != (ushort)Core.Species.Furfrou ? (byte)0 : (byte)NUD_FormArgElapsed.Value;

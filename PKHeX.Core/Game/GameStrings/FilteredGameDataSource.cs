@@ -33,7 +33,7 @@ public sealed class FilteredGameDataSource
 
         Languages = Source.LanguageDataSource(sav.Generation, sav.Context);
         Balls = Source.BallDataSource.Where(b => b.Value <= sav.MaxBallID).ToList();
-        Abilities = Source.AbilityDataSource.Where(a => a.Value <= sav.MaxAbilityID).ToList();
+        Abilities = Source.AbilityDataSource.Where(a => a.Value <= sav.MaxAbilityID && (sav is not SAV7USUM || a.Value != 318)).ToList();
 
         G4GroundTiles = Source.GroundTileDataSource;
         ConsoleRegions = Source.Regions;

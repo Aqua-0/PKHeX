@@ -80,6 +80,7 @@ public enum EvolutionType : byte
     UseItemFullMoon = 90, // Ursaluna
     UseMoveAgileStyle = 91, // Wyrdeer
     UseMoveStrongStyle = 92, // Overqwil
+    LevelUpMissingHP = 93, // USUM expansion, Galarian Yamask
 
     /// <summary>
     /// Used as a placeholder sentinel for internal logic.
@@ -173,6 +174,7 @@ public static class EvolutionTypeExtensions
             UseItemFullMoon => false,
             UseMoveAgileStyle => false,
             UseMoveStrongStyle => false,
+            LevelUpMissingHP => true,
             UseMoveBarbBarrage => false,
             _ => throw new ArgumentOutOfRangeException(nameof(t), t, null),
         };

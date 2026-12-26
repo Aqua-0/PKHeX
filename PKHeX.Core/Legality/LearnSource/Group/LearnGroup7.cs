@@ -11,7 +11,7 @@ public sealed class LearnGroup7 : ILearnGroup
     public static readonly LearnGroup7 Instance = new();
     private const EntityContext Context = Gen7;
     private const byte Generation = 7;
-    public ushort MaxMoveID => Legal.MaxMoveID_7_USUM;
+    public ushort MaxMoveID => Gen7Expansion.MaxMoveID;
 
     public ILearnGroup? GetPrevious(PKM pk, EvolutionHistory history, IEncounterTemplate enc, LearnOption option) => enc.Context switch
     {

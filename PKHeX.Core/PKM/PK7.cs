@@ -12,7 +12,7 @@ public sealed class PK7 : G6PKM, IRibbonSetEvent3, IRibbonSetEvent4, IRibbonSetC
     [
         0x2A, // Old Marking Value (ResortEventStatus)
         // 0x36, 0x37, // Unused Ribbons
-        0x58, 0x59, 0x73, 0x90, 0x91, 0x9E, 0x9F, 0xA0, 0xA1, 0xA7, 0xAA, 0xAB, 0xAC, 0xAD, 0xC8, 0xC9, 0xD7, 0xE4, 0xE5, 0xE6, 0xE7,
+        0x58, 0x59, 0x73, 0x90, 0x91, 0xA0, 0xA1, 0xA7, 0xAA, 0xAB, 0xAC, 0xAD, 0xC8, 0xC9, 0xD7, 0xE4, 0xE5, 0xE6, 0xE7,
     ];
 
     public override EntityContext Context => EntityContext.Gen7;
@@ -359,8 +359,19 @@ public sealed class PK7 : G6PKM, IRibbonSetEvent3, IRibbonSetEvent4, IRibbonSetC
     public byte Geo4_Country { get => Data[0x9B]; set => Data[0x9B] = value; }
     public byte Geo5_Region  { get => Data[0x9C]; set => Data[0x9C] = value; }
     public byte Geo5_Country { get => Data[0x9D]; set => Data[0x9D] = value; }
-    // 0x9E Unused
-    // 0x9F Unused
+    // Expansion mints store a tagged nature independently of the original nature.
+    public bool HasMint => Data[0x9F] == 0x4D && Data[0x9E] < 25;
+
+    public override Nature StatAlignment
+    {
+        get => HasMint ? (Nature)Data[0x9E] : Nature;
+        set
+        {
+            if ((uint)value >= 25 || (value == Nature && !HasMint))
+                return;
+            WriteUInt16LittleEndian(Data[0x9E..], value == Nature ? (ushort)0 : (ushort)(0x4D00 | (byte)value));
+        }
+    }
     // 0xA0 Unused
     // 0xA1 Unused
     public override byte HandlingTrainerFriendship { get => Data[0xA2]; set => Data[0xA2] = value; }

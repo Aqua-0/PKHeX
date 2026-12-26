@@ -45,7 +45,7 @@ public sealed partial class PKMEditor : UserControl, IMainEditor
             new([CB_EggLocation], pk => pk.Format >= 4, Criteria),
             new([CB_Country, CB_SubRegion], pk => pk is PK6 or PK7, Criteria),
             new(Relearn, pk => pk.Format >= 6, Criteria),
-            new([CB_StatAlignment], pk => pk.Format >= 8, Criteria),
+            new([CB_StatAlignment], pk => pk is PK7 || pk.Format >= 8, Criteria),
             new([CB_AlphaMastered], pk => pk is PA8, Criteria),
         ];
 
@@ -761,7 +761,7 @@ public sealed partial class PKMEditor : UserControl, IMainEditor
 
     private void ClickNature(object sender, EventArgs e)
     {
-        if (Entity.Format < 8)
+        if (Entity is not PK7 && Entity.Format < 8)
             return;
         if (sender == Label_Nature)
             CB_Nature.SelectedIndex = CB_StatAlignment.SelectedIndex;
@@ -1369,7 +1369,7 @@ public sealed partial class PKMEditor : UserControl, IMainEditor
         if (Entity.Format < 3)
             return;
 
-        var cb = Entity.Format >= 8 ? CB_StatAlignment : CB_Nature;
+        var cb = Entity is PK7 || Entity.Format >= 8 ? CB_StatAlignment : CB_Nature;
         cb.SelectedValue = (int)newNature;
     }
 
@@ -1793,6 +1793,8 @@ public sealed partial class PKMEditor : UserControl, IMainEditor
             if (Entity.Format <= 4)
                 UpdateRandomPID(sender, e);
             Entity.Nature = (Nature)WinFormsUtil.GetIndex(CB_Nature);
+            if (Entity is PK7 { HasMint: false })
+                CB_StatAlignment.SelectedValue = (int)Entity.Nature;
             UpdateNatureModification(CB_Nature, Entity.Nature);
             Stats.UpdateIVs(sender, EventArgs.Empty); // updating Nature will trigger stats to update as well
             UpdateLegality();
@@ -2104,7 +2106,7 @@ public sealed partial class PKMEditor : UserControl, IMainEditor
 
         CB_Ability.Visible = CB_Ability.TabStop = !DEV_Ability.Enabled && format >= 3;
         Label_Nature.Visible = CB_Nature.Visible = format >= 3;
-        L_StatAlignment.Visible = CB_StatAlignment.Visible = format >= 8;
+        L_StatAlignment.Visible = CB_StatAlignment.Visible = Entity is PK7 || format >= 8;
         Label_Ability.Visible = FLP_AbilityRight.Visible = format >= 3;
         FLP_ExtraBytes.Visible = format >= 3;
         GB_Markings.Visible = GB_Markings.TabStop = format >= 3;

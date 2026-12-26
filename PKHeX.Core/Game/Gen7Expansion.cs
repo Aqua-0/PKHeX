@@ -6,15 +6,17 @@ public static class Gen7Expansion
 {
     public const ushort MaxSpeciesID = 1025;
     public const ushort MaxMoveID = 920;
-    public const int MaxAbilityID = 316;
+    public const int MaxAbilityID = 319;
     public const int MaxItemID = 1023;
     public const ushort RetailMaxSpeciesID = 807;
     public const ushort RetailMaxMoveID = 728;
+    public const ushort NatureMint = 891;
     public const ushort ReinsOfUnity = 965;
 
     public static ReadOnlySpan<ushort> GeneralItemIDs =>
     [
         505, 506, 507, 508, 509, 510, 511, 512, 513, 514, 515, 516, 517, 518, 519, 520,
+        522, 523, 524, 525, 526, 527, 528, 529, 530, 531, 885, 886, 887, 888, 889, 890, 892,
         960, 961, 962, 963, 964, 966, 967, 968, 969, 970, 971, 972, 973, 974, 975, 976,
         977, 978, 979, 980, 981, 982, 983, 984, 985, 986, 987, 988, 989, 990, 991, 992,
         993, 994, 995, 996, 997, 998, 999, 1000, 1001, 1002, 1003, 1004, 1005, 1006,
@@ -22,7 +24,17 @@ public static class Gen7Expansion
         1020, 1021, 1022, 1023,
     ];
 
-    public static bool IsItemID(int item) => item is >= 505 and <= 520 or >= 960 and <= 1023;
+    public static bool IsItemID(int item) => item is >= 505 and <= 520 or >= 522 and <= 531 or >= 885 and <= 892 or >= 960 and <= 1023;
+
+    public static string? GetEvolutionProgress(ushort species, byte form) => (Species)species switch
+    {
+        Species.Pawmo or Species.Bramblin or Species.Rellor => "Steps (1,000 required)",
+        Species.Stantler => "Psyshield Bash uses (20 required)",
+        Species.Primeape => "Rage Fist uses (20 required)",
+        Species.Basculin when form == 2 => "Recoil damage (294 HP required)",
+        Species.Farfetchd when form == 1 => "Three critical hits in one battle",
+        _ => null,
+    };
 
     public static bool IsMoveAllowed(ushort move)
     {
@@ -41,6 +53,9 @@ public static class Gen7Expansion
         result[314] = "Spicy Spray";
         result[315] = "Eelevate";
         result[316] = "Fire Mane";
+        result[317] = "Special Order";
+        result[318] = "—";
+        result[319] = "Aura Guard";
         return result;
     }
 
@@ -209,7 +224,8 @@ public static class Gen7Expansion
         (902, 1) => "Female Basculegion",
         (905, 1) => "Therian Enamorus",
         (916, 1) => "Female Oinkologne",
-        (925, 1) => "Maushold Family of Three",
+        (925, 0) => "Maushold Family of Three",
+        (925, 1) => "Maushold Family of Four",
         (931, 1) => "Blue Squawkabilly",
         (931, 2) => "Yellow Squawkabilly",
         (931, 3) => "White Squawkabilly",
@@ -236,6 +252,40 @@ public static class Gen7Expansion
 
     private static readonly (ushort ID, string Name)[] ItemNames =
     [
+        (505, "Golurkite"),
+        (506, "Crabominite"),
+        (507, "Golisopite"),
+        (508, "Zeraorite"),
+        (509, "Scovillainite"),
+        (510, "Baxcalibrite"),
+        (511, "Glimmoranite"),
+        (512, "Absolite Z"),
+        (513, "Garchompite Z"),
+        (514, "Lucarionite Z"),
+        (515, "Greninjite"),
+        (516, "Floettite"),
+        (517, "Zygardite"),
+        (518, "Meowsticite"),
+        (519, "Magearnite"),
+        (520, "Tatsugirinite"),
+        (522, "Heavy-Duty Boots"),
+        (523, "Blunder Policy"),
+        (524, "Eject Pack"),
+        (525, "Room Service"),
+        (526, "Throat Spray"),
+        (527, "Utility Umbrella"),
+        (528, "Clear Amulet"),
+        (529, "Covert Cloak"),
+        (530, "Loaded Dice"),
+        (531, "Mirror Herb"),
+        (885, "Punching Glove"),
+        (886, "Ability Shield"),
+        (887, "Metal Alloy"),
+        (888, "Ability Patch"),
+        (889, "Linking Cord"),
+        (890, "Fresh-Start Mochi"),
+        (891, "Nature Mint"),
+        (892, "Legend Plate"),
         (960, "Booster Energy"),
         (961, "Eternatusite"),
         (962, "Tera Crystal"),
@@ -260,16 +310,16 @@ public static class Gen7Expansion
         (981, "Clover Sweet"),
         (982, "Flower Sweet"),
         (983, "Ribbon Sweet"),
-        (984, "Darkness Scroll"),
+        (984, "Scroll of Darkness"),
         (985, "Scroll of Waters"),
         (986, "Black Augurite"),
         (987, "Peat Block"),
         (988, "Auspicious Armor"),
         (989, "Malicious Armor"),
-        (990, "Leader's Crest"),
+        (990, "Leader’s Crest"),
         (991, "Syrupy Apple"),
-        (992, "Unremarkable Cup"),
-        (993, "Masterpiece Cup"),
+        (992, "Unremarkable Teacup"),
+        (993, "Masterpiece Teacup"),
         (994, "Gimmighoul Coin"),
         (995, "Raichunite X"),
         (996, "Raichunite Y"),
@@ -300,21 +350,5 @@ public static class Gen7Expansion
         (1021, "Staraptite"),
         (1022, "Heatranite"),
         (1023, "Darkranite"),
-        (505, "Golurkite"),
-        (506, "Crabominite"),
-        (507, "Golisopite"),
-        (508, "Zeraorite"),
-        (509, "Scovillainite"),
-        (510, "Baxcalibrite"),
-        (511, "Glimmoranite"),
-        (512, "Absolite Z"),
-        (513, "Garchompite Z"),
-        (514, "Lucarionite Z"),
-        (515, "Greninjite"),
-        (516, "Floettite"),
-        (517, "Zygardite"),
-        (518, "Meowsticite"),
-        (519, "Magearnite"),
-        (520, "Tatsugirinite"),
     ];
 }

@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 
 namespace PKHeX.Core;
 
@@ -26,7 +27,12 @@ public sealed class EvolutionReversePersonal(EvolutionMethod[][] Entries, IPerso
             for (byte sForm = 0; sForm < fc; sForm++)
             {
                 var index = t.GetFormIndex(sSpecies, sForm);
-                foreach (var evo in entries[index])
+                // Each sweet is a separate forward route, but all have the same predecessor.
+                var routes = entries[index];
+                var unique = t == PersonalTable.USUMExpansion && sSpecies == (ushort)Species.Milcery
+                    ? routes.DistinctBy(z => (z.Species, z.Form, z.Method))
+                    : routes;
+                foreach (var evo in unique)
                 {
                     var dSpecies = evo.Species;
                     if (dSpecies == 0)
